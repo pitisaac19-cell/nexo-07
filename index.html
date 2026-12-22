@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="NEXO — um companheiro robótico com expressões, gestos e jogos.">
+  <title>NEXO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" aria-label="NEXO, companheiro robótico">
+    <section id="faceStage" class="stage" aria-label="Rosto do NEXO">
+      <div class="ambient ambient-a"></div>
+      <div class="ambient ambient-b"></div>
+      <div id="robot" class="robot mood-neutral" role="img" aria-label="NEXO olhando para você">
+        <div class="eye eye-left"><div class="eye-shine"></div></div>
+        <div class="eye eye-right"><div class="eye-shine"></div></div>
+      </div>
+      <div id="statusDot" class="status-dot" aria-label="Sensores desligados"></div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="gestureFx" class="gesture-fx" aria-hidden="true"></div>
+      <div id="sensorControls" class="sensor-controls" aria-live="polite">
+        <button id="micMuteButton" class="sensor-control mic-control" type="button" aria-label="Silenciar microfone">● MIC · SILENCIAR</button>
+        <button id="cameraOffButton" class="sensor-control camera-control" type="button" aria-label="Desligar câmera">● CÂMERA · DESLIGAR</button>
+      </div>
+    <section id="answerStage" class="answer-stage hidden" aria-live="polite">
+      <div class="answer-topline"><span class="answer-orb"></span><span id="answerKind">NEXO RESPONDE</span><span class="answer-signal">● ● ●</span></div>
+      <div id="answerQuestion" class="answer-question"></div>
+      <div id="answerText" class="answer-text"></div>
+      <div id="answerSubtext" class="answer-subtext"></div>
+    </section>
+      <div class="gesture-hint" aria-hidden="true"></div>
+    </section>
+
+    <aside id="controlPanel" class="control-panel" aria-hidden="true">
+      <div class="panel-handle"></div>
+      <div class="panel-head">
+        <div><span class="eyebrow">CENTRAL DO NEXO</span><h1>Controles</h1></div>
+        <button id="closePanel" class="icon-button" type="button" aria-label="Fechar controles">×</button>
+      </div>
+      <form id="commandForm" class="command-form">
+        <label for="commandInput">Converse por texto</label>
+        <div class="command-row"><input id="commandInput" autocomplete="off" placeholder="Ex.: quanto é 2 vezes 9?" maxlength="1500"><button type="submit" aria-label="Enviar comando">➜</button></div>
+      </form>
+      <div class="control-grid">
+        <button id="micButton" class="control-tile" type="button"><span class="tile-icon">⌁</span><span><b id="micLabel">Microfone</b><small id="micHint">Ativar escuta contínua</small></span></button>
+        <button id="cameraButton" class="control-tile" type="button"><span class="tile-icon">◎</span><span><b id="cameraLabel">Câmera</b><small id="cameraHint">Detectar presença</small></span></button>
+        <button id="soundButton" class="control-tile" type="button"><span class="tile-icon">♫</span><span><b id="soundLabel">Sons</b><small id="soundHint">Ativados</small></span></button>
+      </div>
+      <div class="panel-section">
+        <div class="section-heading"><span>PERSONALIDADE</span><span class="section-note">Mude o jeitinho dele</span></div>
+        <div class="personality-row">
+          <button class="personality-choice active" data-personality="brincalhao" type="button">Brincalhão</button>
+          <button class="personality-choice" data-personality="calmo" type="button">Tranquilo</button>
+          <button class="personality-choice" data-personality="curioso" type="button">Curioso</button>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="section-heading"><span>DOIS CÉREBROS ONLINE</span><span class="section-note" id="aiState">Não conectados</span></div>
+        <p class="privacy-note ai-explainer">O NEXO usa dois agentes separados: um responde perguntas e outro escolhe emoções e reações. Eles ficam na nuvem para deixar o telefone leve. O endereço abaixo é a ponte segura entre o site e esses dois agentes.</p>
+        <label class="small-label" for="aiEndpoint">Endereço do NEXO AI (Cloudflare Worker)</label>
+        <div class="endpoint-row"><input id="aiEndpoint" type="url" inputmode="url" placeholder="https://nexo-ai.seu-subdominio.workers.dev" autocomplete="off"><button id="saveEndpoint" type="button">Conectar</button></div>
+        <p class="privacy-note">Não cole senha nem chave secreta aqui. O código do servidor fica na pasta <b>servidor-cloudflare</b> do ZIP. Um responsável deve publicar esse servidor e ativar o vínculo de IA. Depois, cole aqui somente o endereço HTTPS dele.</p>
+      </div>
+      <div class="panel-section settings-row">
+        <label for="nicknameInput">Como NEXO deve chamar você?</label>
+        <div class="endpoint-row"><input id="nicknameInput" maxlength="24" placeholder="Apelido (opcional)"><button id="saveNickname" type="button">Salvar</button></div>
+      </div>
+      <div class="panel-footer"><button id="clearMemory" type="button">Apagar memória local</button><span id="connectionState">Verificando conexão…</span></div>
+    </aside>
+    <div id="panelScrim" class="panel-scrim"></div>
+    <video id="cameraVideo" playsinline muted></video>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
